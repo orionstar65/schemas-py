@@ -1,0 +1,38 @@
+[project]
+name = "pryon-schemas"
+version = "0.0.0"
+description = "Generated from the schemas project."
+authors = [
+    {name = "Christian DiMare-Baits", email = "cdimarebaits@pryoninc.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "protobuf (>=5.29.3,<6.0.0)",
+    "grpcio (>=1.70.0,<2.0.0)",
+    "googleapis-common-protos (>=1.68.0,<2.0.0)"
+]
+packages = [
+    { include = "pryon_schemas", from = "src" },
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+ pythonpath = ["src"]
+
+[[tool.poetry.source]]
+name = "pryoninc"
+url = "https://us-central1-docker.pkg.dev/operations-214718/pryon-python"
+priority = "supplemental"
+
+[tool.poetry.group.test.dependencies]
+invoke = "^2.2.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.4"
+bandit = "^1.8.3"
+ruff = "^0.9.7"
+
